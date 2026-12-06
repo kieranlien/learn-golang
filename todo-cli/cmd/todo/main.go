@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"github/cian-lien/todo-cli/internal/todo"
+	"github/kieranlien/todo-cli/internal/todo"
 	"os"
 	"path/filepath"
 	"strconv"

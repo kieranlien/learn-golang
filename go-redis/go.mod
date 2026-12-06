@@ -1,4 +1,4 @@
-module github.com/cian-lien/go-redis
+module github.com/kieranlien/go-redis
 
 go 1.27.3
 

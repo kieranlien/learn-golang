@@ -1,4 +1,4 @@
-module github/cian-lien/todo-cli
+module github/kieranlien/todo-cli
 
 go 1.27.3
 

@@ -1,4 +1,4 @@
-module github.com/cian-lien/learn-golang/sqlc-demo
+module github.com/kieranlien/learn-golang/sqlc-demo
 
 go 1.27.3
 

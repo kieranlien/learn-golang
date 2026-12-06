@@ -7,7 +7,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/cian-lien/learn-golang/sqlc-demo/internal/db"
+	"github.com/kieranlien/learn-golang/sqlc-demo/internal/db"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )

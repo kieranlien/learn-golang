@@ -1,3 +1,3 @@
-module github.com/cian-lien/learn-golang
+module github.com/kieranlien/learn-golang
 
 go 1.22
