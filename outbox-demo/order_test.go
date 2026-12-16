@@ -48,7 +48,7 @@ func TestCreateOrder(t *testing.T) {
 
 	err = CreateOrder(ctx, db, 1002, eventID)
 	var pgErr *pgconn.PgError
-	if !errors.As(err, &pgErr) || pgErr.Code != "23505" {
+	if !errors.As(err, &pgErr) || pgErr.Code != "23505" || pgErr.ConstraintName != "outbox_events_event_id_key" {
 		t.Errorf("预期 event_id 唯一约束冲突，实际返回 %v", err)
 	}
 }
