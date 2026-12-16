@@ -28,6 +28,7 @@ func RunRelay(ctx context.Context, db *pgx.Conn) {
 				err = rows.Scan(&id)
 
 				if err != nil {
+					fmt.Println("扫描消息行时出错:", err)
 					break
 				}
 
