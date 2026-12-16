@@ -52,4 +52,11 @@ func TestCreateOrder(t *testing.T) {
 	if !errors.As(err, &pgErr) || pgErr.Code != "23505" || pgErr.ConstraintName != "outbox_events_event_id_key" {
 		t.Errorf("预期 event_id 唯一约束冲突，实际返回 %v", err)
 	}
+	var exists bool
+	if err := db.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM orders WHERE id = 1002)").Scan(&exists); err != nil {
+		t.Fatal(err)
+	}
+	if exists {
+		t.Error("第二次下单应整体回滚")
+	}
 }
