@@ -22,4 +22,7 @@ func TestCreateOrder(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer db.Close(ctx)
+	if _, err := db.Exec(ctx, schema); err != nil {
+		t.Fatal(err)
+	}
 }
