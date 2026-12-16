@@ -6,5 +6,6 @@ CREATE TABLE orders (
 CREATE TABLE outbox_events (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     event_id uuid NOT NULL UNIQUE,
-    routing_key text NOT NULL
+    routing_key text NOT NULL,
+    payload jsonb
 );
