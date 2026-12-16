@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"outbox-demo"
+	"sync"
 	"time"
 
 	"github.com/google/uuid"
@@ -31,6 +32,16 @@ func main() {
 		panic(err)
 	}
 
-	time.AfterFunc(5*time.Second, cancel)
-	outbox.RunRelay(ctx, db)
+	var wg sync.WaitGroup
+	wg.Add(1)
+
+	go func() {
+		defer wg.Done()
+		outbox.RunRelay(ctx, db)
+	}()
+
+	time.Sleep(5 * time.Second)
+	cancel()
+
+	wg.Wait()
 }
