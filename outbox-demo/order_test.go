@@ -5,6 +5,7 @@ import (
 	"os"
 	"testing"
 
+	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 )
 
@@ -23,6 +24,11 @@ func TestCreateOrder(t *testing.T) {
 	}
 	defer db.Close(ctx)
 	if _, err := db.Exec(ctx, schema); err != nil {
+		t.Fatal(err)
+	}
+
+	eventID := uuid.New()
+	if err := CreateOrder(ctx, db, 1001, eventID); err != nil {
 		t.Fatal(err)
 	}
 }
