@@ -22,7 +22,9 @@ func main() {
 
 	defer db.Close(context.Background())
 
-	err = outbox.CreateOrder(ctx, db, 1001, uuid.New())
+	eventID := uuid.New()
+
+	err = outbox.CreateOrder(ctx, db, 1001, eventID)
 
 	if err != nil {
 		panic(err)
