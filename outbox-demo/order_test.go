@@ -31,11 +31,13 @@ func TestCreateOrder(t *testing.T) {
 	if err := CreateOrder(ctx, db, 1001, eventID); err != nil {
 		t.Fatal(err)
 	}
-	var orders int
-	if err := db.QueryRow(ctx, "SELECT count(*) FROM orders WHERE id = 1001").Scan(&orders); err != nil {
+	var orders, events int
+	if err := db.QueryRow(ctx, `
+		SELECT (SELECT count(*) FROM orders WHERE id = 1001),
+		       (SELECT count(*) FROM outbox_events)`).Scan(&orders, &events); err != nil {
 		t.Fatal(err)
 	}
-	if orders != 1 {
-		t.Error("订单应该有 1 条")
+	if orders != 1 || events != 1 {
+		t.Error("订单和对应的待发事件应该各有 1 条")
 	}
 }
