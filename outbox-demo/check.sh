@@ -18,4 +18,4 @@ until docker exec "$cid" pg_isready -q -h 127.0.0.1 -U postgres; do
     sleep 0.5
 done
 export OUTBOX_TEST_DSN="postgres://postgres:$password@127.0.0.1:$port/postgres?sslmode=disable"
-go test -count=1 -timeout=20s -run '^TestCreateOrder$' .
+go test -v -count=1 -timeout=20s -run '^TestCreateOrder$' .
