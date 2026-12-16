@@ -10,6 +10,7 @@ import (
 
 func RunRelay(ctx context.Context, db *pgx.Conn) {
 	ticker := time.NewTicker(500 * time.Millisecond)
+	defer ticker.Stop()
 
 	for {
 		select {
