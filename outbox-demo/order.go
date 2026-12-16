@@ -8,6 +8,7 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
+// CreateOrder 在同一个事务里保存订单和待发送的事件。
 func CreateOrder(ctx context.Context, db *pgx.Conn, orderID int64, eventID uuid.UUID) error {
 	return pgx.BeginFunc(ctx, db, func(tx pgx.Tx) error {
 		_, err := tx.Exec(ctx, "INSERT INTO orders (id) VALUES ($1)", orderID)
