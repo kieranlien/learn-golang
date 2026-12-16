@@ -4,6 +4,8 @@ import (
 	_ "embed"
 	"os"
 	"testing"
+
+	"github.com/jackc/pgx/v5"
 )
 
 //go:embed schema.sql
@@ -14,4 +16,10 @@ func TestCreateOrder(t *testing.T) {
 	if dsn == "" {
 		t.Skip("请运行 ./check.sh，使用一次性 PostgreSQL 数据库")
 	}
+	ctx := t.Context()
+	db, err := pgx.Connect(ctx, dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close(ctx)
 }
