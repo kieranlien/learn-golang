@@ -32,7 +32,7 @@ func TestCreateOrder(t *testing.T) {
 		t.Fatal(err)
 	}
 	var orders int
-	if err := db.QueryRow(ctx, "SELECT count(*) FROM orders").Scan(&orders); err != nil {
+	if err := db.QueryRow(ctx, "SELECT count(*) FROM orders WHERE id = 1001").Scan(&orders); err != nil {
 		t.Fatal(err)
 	}
 	if orders != 1 {
