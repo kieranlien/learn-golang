@@ -56,6 +56,7 @@ func TestCreateOrder(t *testing.T) {
 	if err := db.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM orders WHERE id = 1002)").Scan(&exists); err != nil {
 		t.Fatal(err)
 	}
+	t.Logf("重复使用 event_id 后，订单 1002 还在吗？%t", exists)
 	if exists {
 		t.Error("第二次下单应整体回滚")
 	}
