@@ -8,5 +8,5 @@ CREATE TABLE outbox_events (
     event_id uuid NOT NULL UNIQUE,
     routing_key text NOT NULL,
     payload jsonb NOT NULL,
-    status text
+    status text DEFAULT 'PENDING'
 );
