@@ -46,6 +46,7 @@ func TestCreateOrder(t *testing.T) {
 		t.Error("订单和对应的待发事件应该各有 1 条")
 	}
 
+	// 故意让新订单复用同一个事件 ID，触发第二条 INSERT 的唯一约束。
 	err = CreateOrder(ctx, db, 1002, eventID)
 	var pgErr *pgconn.PgError
 	if !errors.As(err, &pgErr) || pgErr.Code != "23505" || pgErr.ConstraintName != "outbox_events_event_id_key" {
