@@ -35,7 +35,8 @@ func TestCreateOrder(t *testing.T) {
 	if err := db.QueryRow(ctx, `
 		SELECT (SELECT count(*) FROM orders WHERE id = 1001),
 		       (SELECT count(*) FROM outbox_events WHERE event_id = $1
-		          AND status = 'PENDING' AND routing_key = 'order.created')`, eventID).Scan(&orders, &events); err != nil {
+		          AND status = 'PENDING' AND routing_key = 'order.created'
+		          AND payload = '{"order_id":1001}'::jsonb)`, eventID).Scan(&orders, &events); err != nil {
 		t.Fatal(err)
 	}
 	if orders != 1 || events != 1 {
