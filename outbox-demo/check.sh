@@ -11,6 +11,7 @@ attempt=0
 until docker exec "$cid" pg_isready -q -h 127.0.0.1 -U postgres; do
     attempt=$((attempt+1))
     if [ "$attempt" -ge 40 ]; then
+        echo "PostgreSQL 启动超时" >&2
         exit 1
     fi
     sleep 0.5
