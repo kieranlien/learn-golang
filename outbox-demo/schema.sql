@@ -1,4 +1,4 @@
 CREATE TABLE orders (
     id bigint PRIMARY KEY,
-    created_at timestamptz DEFAULT now()
+    created_at timestamptz NOT NULL DEFAULT now()
 );
