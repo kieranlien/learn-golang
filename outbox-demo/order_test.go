@@ -2,11 +2,13 @@ package outbox
 
 import (
 	_ "embed"
+	"errors"
 	"os"
 	"testing"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 )
 
 //go:embed schema.sql
@@ -45,7 +47,8 @@ func TestCreateOrder(t *testing.T) {
 	}
 
 	err = CreateOrder(ctx, db, 1002, eventID)
-	if err == nil {
+	var pgErr *pgconn.PgError
+	if !errors.As(err, &pgErr) {
 		t.Errorf("预期 event_id 唯一约束冲突，实际返回 %v", err)
 	}
 }
