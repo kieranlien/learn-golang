@@ -9,7 +9,11 @@ import (
 func CreateOrder(ctx context.Context, db *pgx.Conn, orderID int64) error {
 	return pgx.BeginFunc(ctx, db, func(tx pgx.Tx) error {
 		_, err := tx.Exec(ctx, "INSERT INTO orders (id) VALUES ($1)", orderID)
-		return err
+		if err != nil {
+			return err
+		}
+
+		return nil
 	})
 
 }
