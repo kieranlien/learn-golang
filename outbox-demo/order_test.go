@@ -34,7 +34,7 @@ func TestCreateOrder(t *testing.T) {
 	var orders, events int
 	if err := db.QueryRow(ctx, `
 		SELECT (SELECT count(*) FROM orders WHERE id = 1001),
-		       (SELECT count(*) FROM outbox_events)`).Scan(&orders, &events); err != nil {
+		       (SELECT count(*) FROM outbox_events WHERE event_id = $1)`, eventID).Scan(&orders, &events); err != nil {
 		t.Fatal(err)
 	}
 	if orders != 1 || events != 1 {
