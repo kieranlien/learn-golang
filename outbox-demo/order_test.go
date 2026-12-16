@@ -39,6 +39,7 @@ func TestCreateOrder(t *testing.T) {
 		          AND payload = '{"order_id":1001}'::jsonb)`, eventID).Scan(&orders, &events); err != nil {
 		t.Fatal(err)
 	}
+	t.Logf("第一次下单：订单 1001 有 %d 条，匹配的 PENDING 事件有 %d 条", orders, events)
 	if orders != 1 || events != 1 {
 		t.Error("订单和对应的待发事件应该各有 1 条")
 	}
