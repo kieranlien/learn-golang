@@ -43,4 +43,9 @@ func TestCreateOrder(t *testing.T) {
 	if orders != 1 || events != 1 {
 		t.Error("订单和对应的待发事件应该各有 1 条")
 	}
+
+	err = CreateOrder(ctx, db, 1002, eventID)
+	if err == nil {
+		t.Errorf("预期 event_id 唯一约束冲突，实际返回 %v", err)
+	}
 }
