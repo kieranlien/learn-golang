@@ -4,5 +4,5 @@ CREATE TABLE orders (
 );
 
 CREATE TABLE outbox_events (
-    id bigint
+    id bigint GENERATED ALWAYS AS IDENTITY
 );
