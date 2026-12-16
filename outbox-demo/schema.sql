@@ -13,3 +13,5 @@ CREATE TABLE outbox_events (
     created_at timestamptz NOT NULL DEFAULT now(),
     sent_at timestamptz
 );
+
+CREATE INDEX outbox_pending_idx ON outbox_events (id) WHERE status = 'PENDING';
