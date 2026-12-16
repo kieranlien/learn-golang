@@ -18,6 +18,7 @@ func RunRelay(ctx context.Context, db *pgx.Conn) {
 			fmt.Println("开始扫描待发送的消息")
 			rows, err := db.Query(ctx, `SELECT id FROM outbox_events WHERE status = 'PENDING' ORDER BY id ASC LIMIT 100;`)
 			if err != nil {
+				fmt.Println("查询待发送消息时出错:", err)
 				continue
 			}
 
