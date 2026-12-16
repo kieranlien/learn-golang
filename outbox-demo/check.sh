@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+password=$(openssl rand -hex 16)
+cid=$(docker run --rm -d -e POSTGRES_PASSWORD="$password" postgres:16)
+trap 'docker stop "$cid" >/dev/null' EXIT
