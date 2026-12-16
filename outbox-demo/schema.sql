@@ -10,5 +10,6 @@ CREATE TABLE outbox_events (
     payload jsonb NOT NULL,
     status text NOT NULL DEFAULT 'PENDING',
     retry_count integer NOT NULL DEFAULT 0,
-    created_at timestamptz NOT NULL DEFAULT now()
+    created_at timestamptz NOT NULL DEFAULT now(),
+    sent_at timestamptz
 );
