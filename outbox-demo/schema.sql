@@ -1,3 +1,3 @@
 CREATE TABLE orders (
-    id bigint
+    id bigint PRIMARY KEY
 );
