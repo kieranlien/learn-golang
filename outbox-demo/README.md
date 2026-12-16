@@ -6,3 +6,5 @@
 # 在 outbox-demo 目录里执行
 ./check.sh
 ```
+
+脚本会用随机本地端口启动一次性 PostgreSQL 16 容器，运行 [测试](order_test.go) 后自动清理。
