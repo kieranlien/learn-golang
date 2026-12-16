@@ -16,6 +16,23 @@ func RunRelay(ctx context.Context, db *pgx.Conn) {
 		select {
 		case <-ticker.C:
 			fmt.Println("开始扫描待发送的消息")
+			rows, err := db.Query(ctx, `SELECT id FROM outbox_events;`)
+			if err != nil {
+				continue
+			}
+
+			for rows.Next() {
+				var id int64
+
+				err = rows.Scan(&id)
+
+				if err != nil {
+					break
+				}
+
+				fmt.Printf("ID: %d\n",
+					id)
+			}
 		case <-ctx.Done():
 			fmt.Println("Relay Worker 正在退出")
 			return
