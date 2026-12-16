@@ -2,6 +2,9 @@ package main
 
 import (
 	"context"
+	"outbox-demo"
+
+	"github.com/google/uuid"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -18,4 +21,11 @@ func main() {
 	}
 
 	defer db.Close(context.Background())
+
+	err = outbox.CreateOrder(ctx, db, 1001, uuid.New())
+
+	if err != nil {
+		panic(err)
+	}
+
 }
