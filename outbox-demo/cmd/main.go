@@ -10,7 +10,8 @@ import (
 )
 
 func main() {
-	ctx := context.Background()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
 
 	dsn := "postgres://outbox:outbox123@127.0.0.1:55432/outbox_demo?sslmode=disable"
 
