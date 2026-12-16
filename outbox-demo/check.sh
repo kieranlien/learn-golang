@@ -4,3 +4,4 @@ set -eu
 password=$(openssl rand -hex 16)
 cid=$(docker run --rm -d -e POSTGRES_PASSWORD="$password" postgres:16)
 trap 'docker stop -t 2 "$cid" >/dev/null' EXIT
+trap 'exit 1' INT TERM
