@@ -7,3 +7,6 @@ cid=$(docker run --rm -d -e POSTGRES_PASSWORD="$password" \
 trap 'docker stop -t 2 "$cid" >/dev/null' EXIT
 trap 'exit 1' INT TERM
 port=$(docker port "$cid" 5432/tcp | cut -d: -f2)
+until docker exec "$cid" pg_isready -q -h 127.0.0.1 -U postgres; do
+    sleep 0.5
+done
