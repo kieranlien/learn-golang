@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"outbox-demo"
+	"time"
 
 	"github.com/google/uuid"
 
@@ -11,7 +12,6 @@ import (
 
 func main() {
 	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
 
 	dsn := "postgres://outbox:outbox123@127.0.0.1:55432/outbox_demo?sslmode=disable"
 
@@ -31,5 +31,6 @@ func main() {
 		panic(err)
 	}
 
+	time.AfterFunc(5*time.Second, cancel)
 	outbox.RunRelay(ctx, db)
 }
