@@ -9,5 +9,5 @@ CREATE TABLE outbox_events (
     routing_key text NOT NULL,
     payload jsonb NOT NULL,
     status text NOT NULL DEFAULT 'PENDING',
-    retry_count integer
+    retry_count integer DEFAULT 0
 );
