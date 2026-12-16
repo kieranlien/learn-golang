@@ -13,6 +13,7 @@ func CreateOrder(ctx context.Context, db *pgx.Conn, orderID int64) error {
 			return err
 		}
 
+		// TODO 用 tx.Exec 执行下面的 SQL，传入 eventID 和 orderID，返回执行错误。
 		// INSERT INTO outbox_events (event_id, routing_key, payload)
 		// VALUES ($1, 'order.created', jsonb_build_object('order_id', $2::bigint))
 		return nil
