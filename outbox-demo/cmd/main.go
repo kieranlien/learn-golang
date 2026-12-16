@@ -9,7 +9,9 @@ import (
 func main() {
 	ctx := context.Background()
 
-	db, err := pgx.Connect(ctx, "postgres://outbox:outbox123@127.0.0.1:55432/outbox_demo?sslmode=disable")
+	dsn := "postgres://outbox:outbox123@127.0.0.1:55432/outbox_demo?sslmode=disable"
+
+	db, err := pgx.Connect(ctx, dsn)
 
 	if err != nil {
 		panic(err)
