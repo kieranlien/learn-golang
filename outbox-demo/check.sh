@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+cd "$(dirname "$0")"
 
 password=$(openssl rand -hex 16)
 cid=$(docker run --rm -d -e POSTGRES_PASSWORD="$password" \
