@@ -30,4 +30,5 @@ func main() {
 		panic(err)
 	}
 
+	outbox.RunRelay(ctx, db)
 }
