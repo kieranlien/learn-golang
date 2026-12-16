@@ -1,3 +1,4 @@
 CREATE TABLE orders (
-    id bigint PRIMARY KEY
+    id bigint PRIMARY KEY,
+    created_at timestamptz
 );
