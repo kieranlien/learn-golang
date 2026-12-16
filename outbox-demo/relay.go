@@ -17,6 +17,7 @@ func RunRelay(ctx context.Context, db *pgx.Conn) {
 		case <-ticker.C:
 			fmt.Println("开始扫描待发送的消息")
 		case <-ctx.Done():
+			fmt.Println("Relay Worker 正在退出")
 			return
 		}
 	}
